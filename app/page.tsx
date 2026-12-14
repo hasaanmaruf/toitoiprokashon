@@ -5,7 +5,7 @@ import { categorySlug } from "@/lib/categories";
 import { CONTACT, SITE_TAGLINE } from "@/lib/config";
 
 export default function HomePage() {
-  const heroBooks = BOOKS.slice(0, 4);
+  const heroBooks = BOOKS.slice(0, 8);
   const latest = BOOKS.slice(0, 10);
   const bestSelling = BOOKS.filter((b) => b.bestseller);
   const kobita = booksByCategory("কবিতা").slice(0, 5);

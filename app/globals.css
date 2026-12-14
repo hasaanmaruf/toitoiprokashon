@@ -102,8 +102,8 @@ img { max-width: 100%; display: block; }
 .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.25; }
 .hero h1 span { color: var(--brand); }
 .hero p { color: var(--muted); margin: 14px 0 24px; font-size: 17px; max-width: 52ch; }
-.hero-books { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.hero-books a { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(90, 30, 5, 0.22); transition: transform 0.2s; }
+.hero-books { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; scrollbar-width: thin; }
+.hero-books a { flex: 0 0 112px; scroll-snap-align: start; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px rgba(90, 30, 5, 0.22); transition: transform 0.2s; }
 .hero-books a:hover { transform: translateY(-5px); }
 .hero-books img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
 
@@ -325,6 +325,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   .book-grid, .book-grid.cols-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .hero-books { gap: 10px; }
+  .hero-books a { flex-basis: 92px; }
   .brand-text small { display: none; }
   .brand-text strong { font-size: 20px; }
   .form-grid { grid-template-columns: 1fr; }
