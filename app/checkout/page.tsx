@@ -5,6 +5,8 @@ import { FormEvent, useState } from "react";
 import {
   BKASH_MERCHANT_NUMBER,
   CONTACT,
+  ORDER_WHATSAPP,
+  ORDER_WHATSAPP_LINK,
   deliveryCharge,
   taka,
 } from "@/lib/config";
@@ -45,6 +47,37 @@ export default function CheckoutPage() {
   const [payment, setPayment] = useState<"cod" | "bkash">("cod");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [placed, setPlaced] = useState<Order | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const whatsappLink = (order: Order) => {
+    const lines = [
+      "নতুন অর্ডার - টইটই প্রকাশন",
+      `অর্ডার কোড: ${order.code}`,
+      `নাম: ${order.name}`,
+      `মোবাইল: ${order.phone}`,
+      `জেলা: ${order.district}`,
+      `ঠিকানা: ${order.address}`,
+    ];
+    if (order.note) lines.push(`নোট: ${order.note}`);
+    lines.push("", "বই:");
+    order.items.forEach((i) =>
+      lines.push(`- ${i.title} x ${i.qty} = ${taka(i.price * i.qty)}`)
+    );
+    lines.push(
+      "",
+      `সাবটোটাল: ${taka(order.subtotal)}`,
+      `ডেলিভারি চার্জ: ${taka(order.delivery)}`,
+      `সর্বমোট: ${taka(order.total)}`,
+      `পেমেন্ট: ${order.payment === "cod" ? "ক্যাশ অন ডেলিভারি" : "বিকাশ"}`
+    );
+    if (order.payment === "bkash") {
+      lines.push(
+        `বিকাশ নম্বর: ${order.bkashNumber}`,
+        `ট্রান্সাকশন আইডি: ${order.bkashTrx}`
+      );
+    }
+    return `${ORDER_WHATSAPP_LINK}?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
 
   const delivery = deliveryCharge(form.district);
   const total = subtotal + delivery;
@@ -94,6 +127,7 @@ export default function CheckoutPage() {
     saveOrder(order);
     clearCart();
     setPlaced(order);
+    window.open(whatsappLink(order), "_blank");
     window.scrollTo({ top: 0 });
   };
 
@@ -116,8 +150,15 @@ export default function CheckoutPage() {
               : "বিকাশ পেমেন্ট"}
             )
           </p>
+          <p style={{ color: "var(--muted)", marginTop: 10 }}>
+            অর্ডারটি WhatsApp নম্বর {ORDER_WHATSAPP} এ পাঠানো হচ্ছে। WhatsApp
+            খুললে Send বাটনে চাপ দিন। না খুললে নিচের বাটনে চাপ দিন।
+          </p>
           <div style={{ marginTop: 24, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/order-track/" className="btn btn-primary">
+            <a href={whatsappLink(placed)} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ background: "#25d366", borderColor: "#25d366" }}>
+              WhatsApp এ অর্ডার পাঠান
+            </a>
+            <Link href="/order-track/" className="btn btn-outline">
               অর্ডার ট্র্যাক করুন
             </Link>
             <Link href="/shop/" className="btn btn-outline">
@@ -206,27 +247,41 @@ export default function CheckoutPage() {
               </label>
               {payment === "bkash" && (
                 <div className="bkash-box">
-                  {BKASH_MERCHANT_NUMBER ? (
-                    <>
-                      <p>নিচের বিকাশ মার্চেন্ট নম্বরে <strong>{taka(total)}</strong> পেমেন্ট করুন:</p>
-                      <p className="bkash-number">{BKASH_MERCHANT_NUMBER}</p>
-                    </>
-                  ) : (
-                    <p>
-                      <strong>bKash merchant number শীঘ্রই দেওয়া হবে।</strong>
-                      <br />
-                      এখন অর্ডার করে রাখুন, আমাদের টিম ফোনে বিকাশ নম্বর জানিয়ে দেবে।
-                      অথবা ক্যাশ অন ডেলিভারিতে অর্ডার করুন।
-                    </p>
-                  )}
+                  <div className="bkash-head">
+                    <span className="bkash-logo">bKash</span>
+                    <span>মার্চেন্ট পেমেন্ট</span>
+                  </div>
+                  <p>নিচের বিকাশ মার্চেন্ট নম্বরে <strong>{taka(total)}</strong> পেমেন্ট করুন:</p>
+                  <div className="bkash-number-row">
+                    <p className="bkash-number">{BKASH_MERCHANT_NUMBER}</p>
+                    <button
+                      type="button"
+                      className="btn btn-outline bkash-copy"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(BKASH_MERCHANT_NUMBER);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 1600);
+                      }}
+                    >
+                      {copied ? "কপি হয়েছে ✓" : "নম্বর কপি করুন"}
+                    </button>
+                  </div>
+                  <ol className="bkash-steps">
+                    <li>bKash অ্যাপ খুলে Payment অপশনে যান</li>
+                    <li>মার্চেন্ট নম্বর দিন: {BKASH_MERCHANT_NUMBER}</li>
+                    <li>টাকার পরিমাণ দিন: {taka(total)}</li>
+                    <li>রেফারেন্সে লিখুন: order</li>
+                    <li>bKash PIN দিয়ে পেমেন্ট শেষ করুন</li>
+                    <li>তারপর নিচে আপনার বিকাশ নম্বর আর ট্রান্সাকশন আইডি দিন</li>
+                  </ol>
                   <div className="form-grid" style={{ marginTop: 14 }}>
                     <div className="field">
-                      <label>আপনার বিকাশ নম্বর</label>
+                      <label>আপনার বিকাশ নম্বর <span className="req">*</span></label>
                       <input value={form.bkashNumber} onChange={(e) => set("bkashNumber", e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" />
                       {errors.bkashNumber && <span className="error">{errors.bkashNumber}</span>}
                     </div>
                     <div className="field">
-                      <label>ট্রান্সাকশন আইডি</label>
+                      <label>ট্রান্সাকশন আইডি <span className="req">*</span></label>
                       <input value={form.bkashTrx} onChange={(e) => set("bkashTrx", e.target.value)} placeholder="যেমন: 9HX7K2LMNP" />
                       {errors.bkashTrx && <span className="error">{errors.bkashTrx}</span>}
                     </div>
