@@ -10,10 +10,12 @@ export const SITE_NAME = "টইটই প্রকাশন";
 export const SITE_TAGLINE = "নতুন পাঠক সৃষ্টির অবিরাম প্রয়াসে...";
 export const SITE_BIO = "এটি একটি বিশ্বস্ত বই বিক্রয় প্রতিষ্ঠান";
 
-// bKash merchant number. Maruf will give the number later.
-// Put it here like "01XXXXXXXXX" and the checkout page will show it
-// automatically. Until then checkout shows a coming soon message.
-export const BKASH_MERCHANT_NUMBER = "";
+// bKash merchant number for checkout payment.
+export const BKASH_MERCHANT_NUMBER = "01540752845";
+
+// Orders go to this WhatsApp number.
+export const ORDER_WHATSAPP = "01581611421";
+export const ORDER_WHATSAPP_LINK = "https://wa.me/8801581611421";
 
 export const DELIVERY_CHARGE_DHAKA = 60;
 export const DELIVERY_CHARGE_OUTSIDE = 120;
