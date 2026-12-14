@@ -105,7 +105,7 @@ img { max-width: 100%; display: block; }
 .hero-books { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .hero-books a { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(90, 30, 5, 0.22); transition: transform 0.2s; }
 .hero-books a:hover { transform: translateY(-5px); }
-.hero-books img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.hero-books img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
 
 /* Sections */
 .section { padding: 44px 0 8px; }
@@ -123,7 +123,7 @@ img { max-width: 100%; display: block; }
 }
 .book-card:hover { box-shadow: 0 12px 28px rgba(90, 30, 5, 0.13); transform: translateY(-3px); }
 .cover-wrap { position: relative; background: #f7ede7; }
-.cover-wrap img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.cover-wrap img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
 .stock-badge {
   position: absolute; left: 8px; bottom: 8px; background: rgba(30, 20, 15, 0.82); color: #fff;
   font-size: 12px; padding: 2px 10px; border-radius: 999px;
@@ -192,7 +192,7 @@ img { max-width: 100%; display: block; }
 /* Book details */
 .details-grid { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; }
 .details-cover { border-radius: var(--radius); overflow: hidden; box-shadow: 0 16px 36px rgba(90, 30, 5, 0.18); }
-.details-cover img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.details-cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
 .details-meta { color: var(--muted); margin: 6px 0 14px; }
 .details-meta a { color: var(--brand); font-weight: 600; }
 .details-price { font-size: 30px; }
