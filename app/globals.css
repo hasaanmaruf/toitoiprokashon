@@ -238,8 +238,13 @@ img { max-width: 100%; display: block; }
 .payment-option input { margin-top: 5px; accent-color: var(--brand); width: 18px; height: 18px; }
 .payment-option strong { display: block; }
 .payment-option small { color: var(--muted); }
-.bkash-box { background: #fdf0f5; border: 1px solid #f3c6da; border-radius: 12px; padding: 16px; margin: 4px 0 16px; }
-.bkash-number { font-size: 24px; font-weight: 800; letter-spacing: 1px; color: #d6336c; }
+.bkash-box { background: #fdf0f5; border: 2px solid #e2136e; border-radius: 14px; padding: 18px; margin: 4px 0 16px; }
+.bkash-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; color: #8a0f45; }
+.bkash-logo { background: #e2136e; color: #fff; font-weight: 800; font-style: italic; padding: 4px 14px; border-radius: 8px; font-size: 20px; }
+.bkash-number-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 12px; }
+.bkash-number { font-size: 30px; font-weight: 800; letter-spacing: 1px; color: #e2136e; }
+.bkash-copy { border-color: #e2136e; color: #e2136e; padding: 8px 16px; }
+.bkash-steps { margin: 0 0 4px 20px; color: #5c2438; line-height: 1.9; font-size: 15px; }
 
 .success-box { text-align: center; padding: 44px 24px; }
 .success-box .tick { font-size: 56px; }
